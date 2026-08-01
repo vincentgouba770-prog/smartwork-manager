@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartWork Manager — Poste de contrôle RH & Flotte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- ============ HEADER : bandeau de contrôle ============ -->
+  <header class="tower">
+    <div class="tower-id">
+      <span class="tower-mark">SW</span>
+      <div>
+        <h1>SmartWork Manager</h1>
+        <p class="tower-sub">Le poste de contrôle qui suit vos équipes et votre flotte, en direct.</p>
+      </div>
+    </div>
+    <div class="tower-clock">
+      <span class="live-dot" aria-hidden="true"></span>
+      <div class="clock-readout">
+        <span id="clockTime">00:00:00</span>
+        <span id="clockDate" class="clock-date">—</span>
+      </div>
+    </div>
+  </header>
+
+  <p class="deck-intro">
+    Conçu pour les responsables RH et de flotte en Afrique francophone : centralisez pointages, congés,
+    missions et véhicules sur un seul tableau de bord, sans installation ni serveur.
+  </p>
+
+  <!-- ============ INPUT SECTION : console de saisie ============ -->
+  <section class="console" aria-label="Saisie des pointages">
+
+    <div class="panel input-panel">
+      <div class="panel-head">
+        <span class="panel-eyebrow">Saisie manuelle</span>
+        <h2>Enregistrer un pointage</h2>
+      </div>
+      <form id="quickForm" class="quick-form">
+        <label>
+          Nom de l'employé
+          <input type="text" id="qName" placeholder="Ex. Aïcha Ouédraogo" required>
+        </label>
+        <label>
+          Poste / service
+          <input type="text" id="qRole" placeholder="Ex. Chauffeur, Comptable…" required>
+        </label>
+        <label>
+          Heure d'arrivée
+          <input type="time" id="qTime" required>
+        </label>
+        <button type="submit" class="btn-primary">Enregistrer le pointage</button>
+      </form>
+    </div>
+
+    <div class="panel import-panel">
+      <div class="panel-head">
+        <span class="panel-eyebrow">Import rapide</span>
+        <h2>Coller plusieurs pointages</h2>
+      </div>
+      <p class="hint">Une ligne par employé — format : <code>Nom, Poste, HH:MM</code></p>
+      <textarea id="bulkInput" rows="6" placeholder="Boureima Sawadogo, Chauffeur, 07:58
+Fatimata Kaboré, Comptable, 09:22
+Yacouba Traoré, Chef de service, 08:05"></textarea>
+      <button type="button" id="bulkBtn" class="btn-secondary">Importer la liste</button>
+    </div>
+
+  </section>
+
+  <!-- ============ RESULTS DASHBOARD ============ -->
+  <section class="dashboard" aria-label="Tableau de bord">
+
+    <div class="board-head">
+      <span class="panel-eyebrow">Tableau de bord</span>
+      <h2>Vue d'ensemble en direct</h2>
+    </div>
+
+    <div class="stat-grid" id="statGrid">
+      <!-- injected by script.js -->
+    </div>
+
+    <div class="mid-grid">
+      <div class="panel board-panel">
+        <div class="panel-head">
+          <span class="panel-eyebrow">Fil des pointages</span>
+          <h2>Derniers événements</h2>
+        </div>
+        <div id="eventBoard" class="event-board"></div>
+      </div>
+
+      <div class="panel fleet-panel">
+        <div class="panel-head">
+          <span class="panel-eyebrow">Flotte</span>
+          <h2>État des véhicules</h2>
+        </div>
+        <div id="fleetList" class="fleet-list"></div>
+      </div>
+    </div>
+
+    <div class="panel signal-panel">
+      <div class="panel-head">
+        <span class="panel-eyebrow">Radar d'équipe</span>
+        <h2>Rail des présences du jour</h2>
+      </div>
+      <div id="signalRail" class="signal-rail"></div>
+      <div id="anomalyNote" class="anomaly-note" hidden></div>
+    </div>
+
+  </section>
+
+  <footer class="deck-footer">
+    <p>Démo statique — aucune donnée n'est envoyée à un serveur. Toutes les valeurs sont simulées localement.</p>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
